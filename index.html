@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap" rel="stylesheet">
+    <style>
+    body {
+        border: 1px solid #ddd;
+        margin: 5px;
+        overflow: hidden;
+        width: calc(100% - 10px);
+        height: calc(100vh - 10px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        position: relative;
+		gap: 5px;
+    }
+
+    /* //// */
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		list-style: none;
+		font-family: 'Noto sans kr';
+		color: #333;
+	}
+	
+	:root {
+		--kakao: #FEE500;
+	}
+
+	#ticket {
+		--radius: 6px;
+		display: flex;
+		width: 200px;
+		height: 80px;
+
+		.left {
+			width: 100%;
+			height: inherit;
+			border-radius: var(--radius);
+			background: var(--kakao);
+			outline: 5px solid #333;
+			outline-offset: -5px;
+			position: relative;
+			color: #333;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-size: 30px;
+			font-weight: bold;
+			corner-shape: bevel scoop scoop bevel;
+		}
+		
+		.right {
+			width: 25%;
+			height: inherit;
+			background: #333;
+			border-radius: var(--radius);
+			position: relative;
+			color: #fff;
+			writing-mode: sideways-lr;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-size: 16px;
+			letter-spacing: -2px;
+			corner-shape: scoop square square scoop;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				height: calc(100% - var(--radius) * 2);
+				inset: var(--radius) 0;
+				border-left: 2px dotted #fff;
+			}
+		}
+	}
+
+	#sale {
+		width: 200px;
+		height: 40px;
+		background: red;
+		color: #fff;
+		font-weight: bold;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-radius: 0 10% 10% 0 / 5px 50% 50% 5px;
+		corner-shape: bevel;
+		box-shadow: 3px 3px 6px 1px #0005;
+
+		&::after {
+			content: "";
+			width: 10px;
+			aspect-ratio: 1;
+			background: #fff;
+			border-radius: 50%;
+			position: absolute;
+			right: 10%;
+		}
+	}
+
+
+	div {
+		width: 120px;
+		height: 40px;
+		border-radius: 10px;
+		background: #333;
+		color: #fff;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		&:nth-of-type(1) {corner-shape: round}
+		&:nth-of-type(2) {corner-shape: scoop}
+		&:nth-of-type(3) {corner-shape: bevel}
+		&:nth-of-type(4) {corner-shape: notch}
+		&:nth-of-type(5) {corner-shape: square}
+		&:nth-of-type(6) {corner-shape: squircle}
+		
+		&:nth-of-type(1) {corner-shape: superellipse(1)}
+		&:nth-of-type(2) {corner-shape: superellipse(-1)}
+		&:nth-of-type(3) {corner-shape: superellipse(0)}
+		&:nth-of-type(4) {corner-shape: superellipse(-5)}
+		&:nth-of-type(5) {corner-shape: superellipse(5)}
+		&:nth-of-type(6) {corner-shape: superellipse(2)}
+	}
+</style>
+</head>
+<body>
+
+	<section id="ticket">
+		<div class="left">TICKET</div>
+		<div class="right">250922</div>
+	</section>
+
+	<section id="sale">SALE</section>
+
+	<div>Round : 1</div>
+	<div>Scoop : -1</div>
+	<div>Bevel : 0</div>
+	<div>Notch : -5</div>
+	<div>Square : 5</div>
+	<div>Squircle : 2</div>
+
+</body>
+
+<script>
+</script>
+</html>
